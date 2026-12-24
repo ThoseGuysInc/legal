@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- 초대 네컷의 QR 코드를 휴대전화 카메라로 찍은 친구가 보는 페이지. 올린 뒤 이 주소를 app/.env의 INVITE_URL에 적는다.
+     App Store에 앱이 나오면 아래 APP_STORE_ID에 숫자 ID를 적는다. 비어 있으면 iPhone에는 준비 중이라고 알린다.
+     Play 주소의 referrer는 초대로 온 방문을 Play Console의 스토어 등록정보 보고서에서 따로 보려고 붙였다. 모두에게 같은 값이다. -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>네컷 초대장 · Selv Camera</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.6; color: #3b2e28; background: #fdf4e2; }
+    main { max-width: 440px; margin: 0 auto; padding: 44px 24px 56px; word-break: keep-all; overflow-wrap: anywhere; }
+    .strip { display: block; width: 112px; margin: 0 auto 28px; }
+    h1 { font-size: 1.55rem; line-height: 1.35; margin: 0 0 8px; text-align: center; }
+    .lead { margin: 0 0 28px; text-align: center; color: #6e5a4e; }
+    .button { display: block; margin: 10px 0; padding: 15px 18px; border-radius: 14px; background: #a9492f; color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+    .soon { margin: 10px 0; padding: 14px 18px; border-radius: 14px; background: #f6e7cc; text-align: center; }
+    h2 { font-size: 1.05rem; margin: 36px 0 10px; }
+    ol { margin: 0; padding-left: 1.3em; }
+    li { margin: 6px 0; }
+    .note { margin: 28px 0 0; color: #6e5a4e; font-size: 0.9rem; }
+    a { color: #a9492f; }
+    [hidden] { display: none; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #f3e9dc; background: #1a1614; }
+      .lead, .note { color: #b9a798; }
+      .soon { background: #2c2420; }
+      .note a { color: #fabc8a; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <svg class="strip" viewBox="0 0 112 300" role="img" aria-label="두 칸은 채워져 있고 두 칸은 비어 있는 네컷">
+    <rect width="112" height="300" rx="6" fill="#fff"/>
+    <g>
+      <rect x="9" y="9" width="94" height="60" fill="#ffc7d1"/>
+      <rect x="9" y="75" width="94" height="60" fill="#bfe3f5"/>
+      <g fill="#3b2e28"><circle cx="46" cy="37" r="2.6"/><circle cx="66" cy="37" r="2.6"/><circle cx="46" cy="103" r="2.6"/><circle cx="66" cy="103" r="2.6"/></g>
+      <g fill="none" stroke="#3b2e28" stroke-width="2.6" stroke-linecap="round"><path d="M50 46q6 6 12 0"/><path d="M50 112q6 6 12 0"/></g>
+    </g>
+    <g fill="none" stroke="#a9492f" stroke-width="2" stroke-dasharray="6 5"><rect x="10" y="142" width="92" height="58"/><rect x="10" y="208" width="92" height="58"/></g>
+    <g stroke="#a9492f" stroke-width="3" stroke-linecap="round"><path d="M56 163v16M48 171h16M56 229v16M48 237h16"/></g>
+  </svg>
+
+  <section lang="ko">
+    <h1>친구가 네컷에 자리를 비워 뒀어요</h1>
+    <p class="lead">남은 칸을 찍으면 둘의 네컷이 완성돼요.</p>
+    <a class="button" data-store="android" href="https://play.google.com/store/apps/details?id=com.threethoseguys.selv&amp;referrer=utm_source%3Dinvite%26utm_campaign%3Dinvite">Google Play에서 앱 받기</a>
+    <a class="button" data-store="ios" hidden>App Store에서 앱 받기</a>
+    <p class="soon" data-store="soon" hidden>iPhone용 앱은 준비하고 있어요.</p>
+    <h2>이렇게 채워요</h2>
+    <ol>
+      <li>친구가 보낸 네컷 그림을 자르지 말고 그대로 기기에 저장해요.</li>
+      <li>Selv Camera에서 <strong>네컷</strong>을 열고, 위쪽 <strong>편지 봉투</strong> 버튼 &gt; <strong>받은 초대장 열기</strong>를 눌러요.</li>
+      <li>저장한 그림을 고르고 빈칸을 찍어요.</li>
+    </ol>
+    <p class="note">회원 가입이 없고, 앱은 사진을 서버에 올리지 않아요. 이 페이지도 QR 코드에 든 빈칸 정보를 받거나 저장하지 않아요. <a href="../privacy/ko/index.html">개인정보 처리방침</a></p>
+  </section>
+
+  <section lang="en" hidden>
+    <h1>Your friend saved you a spot</h1>
+    <p class="lead">Take the empty shots to finish your photo strip together.</p>
+    <a class="button" data-store="android" href="https://play.google.com/store/apps/details?id=com.threethoseguys.selv&amp;referrer=utm_source%3Dinvite%26utm_campaign%3Dinvite">Get it on Google Play</a>
+    <a class="button" data-store="ios" hidden>Get it on the App Store</a>
+    <p class="soon" data-store="soon" hidden>The iPhone app is on its way.</p>
+    <h2>How to fill it in</h2>
+    <ol>
+      <li>Save the photo strip your friend sent you. Don't crop it.</li>
+      <li>In Selv Camera, open <strong>네컷</strong> (photo booth), then tap the <strong>envelope</strong> at the top &gt; <strong>받은 초대장 열기</strong> (open an invitation).</li>
+      <li>Pick the picture you saved and take the empty shots.</li>
+    </ol>
+    <p class="note">No sign-up, and the app never uploads your photos to a server. This page doesn't receive or store what is in the QR code either. <a href="../privacy/index.html">Privacy policy</a></p>
+  </section>
+</main>
+<script>
+  const APP_STORE_ID = "";
+
+  const agent = navigator.userAgent;
+  const android = /Android/i.test(agent);
+  // 새 iPad는 Mac이라고 알리지만 손가락이 여러 개 닿는다.
+  const apple = /iPhone|iPad|iPod/i.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  for (const e of document.querySelectorAll("[data-store]")) {
+    const store = e.dataset.store;
+    e.hidden = store === "android" ? apple : store === "ios" ? android || !APP_STORE_ID : !apple || !!APP_STORE_ID;
+    if (store === "ios" && APP_STORE_ID) e.href = "https://apps.apple.com/app/id" + APP_STORE_ID;
+  }
+  const korean = (navigator.languages || [navigator.language]).some((l) => /^ko/i.test(l));
+  for (const e of document.querySelectorAll("section")) e.hidden = (e.lang === "ko") !== korean;
+  document.documentElement.lang = korean ? "ko" : "en";
+</script>
+</body>
+</html>
